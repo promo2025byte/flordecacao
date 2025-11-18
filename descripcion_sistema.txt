@@ -1,0 +1,29 @@
+Flor De Cacao - Descripción del Sistema
+
+1) Propósito
+Sitio web estático para la venta de chocolates artesanales. Incluye un catálogo de productos con imágenes y precios, carrito de compras básico, suscripción mensual (membresía), personalización de chocolates y formulario de contacto.
+
+2) Alcance funcional
+- Tienda: listado de productos, botón para agregar al carrito y ver descripciones mediante popups.
+- Carrito: visualización de ítems, eliminación individual, vaciado y confirmación del pedido (alertas en cliente).
+- Membresía: formulario de suscripción (nombre, correo, dirección) con confirmación en pantalla.
+- Personalización: formulario para elegir tipo, forma y mensaje personalizado, con resultado mostrado dinámicamente.
+- Contacto: formulario con confirmación en pantalla.
+- Popups: modales simples para ver descripciones de productos.
+
+3) Tecnologías utilizadas
+- HTML5: estructura semántica del sitio y metadatos responsive.
+- CSS3: estilos globales cargados desde css/styles.css.
+- JavaScript (vanilla) incrustado en index.html para:
+  • Carrito: agregarCarrito, mostrarCarrito, eliminarProducto, vaciarCarrito, confirmarPedido.
+  • Formularios: enviarMembresia, personalizar, enviarContacto.
+  • Popups: abrirPopup, cerrarPopup.
+- Recursos estáticos: imágenes y favicon servidos desde la carpeta images.jpg y la ruta /images para el ícono.
+- Infraestructura: proyecto sin backend, sin dependencias ni bundler; apto para hosting estático.
+
+4) Estructura del proyecto
+- index.html: página principal con la estructura, contenido y scripts de interacción.
+- css/ styles.css: hoja de estilos global.
+- images.jpg/: activos de imágenes del catálogo, logotipo y fondos.
+
+

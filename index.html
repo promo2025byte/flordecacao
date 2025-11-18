@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flor De Cacao - Tienda</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="images.jpg/logo original-Photoroom.png">
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="images.jpg/logo original-Photoroom.png" alt="Logo Flor de Cacao" class="logo">
+      <h1>Flor De Cacao</h1>
+    </div>
+    <nav>
+      <a href="#tienda">Tienda</a>
+      <a href="#membresia">Membresía</a>
+      <a href="#personalizacion">Personalización</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- 🛍 SECCIÓN TIENDA -->
+  <section id="tienda" class="productos">
+    <h2>Nuestra Tienda</h2>
+
+    <!-- Productos (los que ya tenías) -->
+    <div class="producto">
+      <img src="images.jpg/chocolate.solo.jpg" alt="Chocolate con leche">
+      <h3>Chocolate con Leche</h3>
+      <p>Gs. 15.000</p>
+      <button onclick="agregarCarrito('Chocolate con Leche', 15000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-leche')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/chocolate blanco2.webp" alt="Chocolate blanco">
+      <h3>Chocolate Blanco</h3>
+      <p>Gs. 18.000</p>
+      <button onclick="agregarCarrito('Chocolate Blanco', 18000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-blanco')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/chocolate de dubai.jpg" alt="Chocolate de Dubai">
+      <h3>Chocolate de Dubai</h3>
+      <p>Gs. 25.000</p>
+      <button onclick="agregarCarrito('Chocolate de Dubai', 25000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-dubai')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/tabletanegro.jpg" alt="Chocolate negro">
+      <h3>Chocolate Negro</h3>
+      <p>Gs. 18.000</p>
+      <button onclick="agregarCarrito('Chocolate Negro', 18000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-negro')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/chocolates rellenos.jpeg" alt="Chocolates rellenos">
+      <h3>Chocolates Rellenos</h3>
+      <p>Gs. 20.000</p>
+      <button onclick="agregarCarrito('Chocolates Rellenos', 20000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-rellenos')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/paletas de chocolates.jpg" alt="Paletas de chocolates">
+      <h3>Paletas de Chocolates</h3>
+      <p>Gs. 15.000</p>
+      <button onclick="agregarCarrito('Paletas de Chocolates', 15000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-paletas')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/caja personalizada.avif" alt="Caja personalizada">
+      <h3>Caja de Chocolates Personalizados</h3>
+      <p>Gs. 35.000</p>
+      <button onclick="agregarCarrito('Caja Personalizada', 35000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-personalizada')">Ver descripción</button>
+    </div>
+
+    <div class="producto">
+      <img src="images.jpg/chocolate.3.webp" alt="Caja de membresía">
+      <h3>Caja de Membresía</h3>
+      <p>Gs. 50.000/mes</p>
+      <button onclick="agregarCarrito('Caja de Membresía', 50000)">Agregar al carrito</button>
+      <button onclick="abrirPopup('popup-membresia')">Ver descripción</button>
+    </div>
+  </section>
+
+  <!-- 🛒 CARRITO -->
+  <section id="carrito">
+    <h2>🛒 Tu Carrito</h2>
+    <ul id="lista-carrito"></ul>
+    <p id="total">Total: Gs. 0</p>
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    <button onclick="confirmarPedido()">Confirmar pedido</button>
+  </section>
+
+  <!-- 💌 SECCIÓN MEMBRESÍA -->
+  <section id="membresia">
+    <h2>Membresía Mensual</h2>
+    <p>Suscribite y recibí cada mes una caja exclusiva de nuestros mejores chocolates artesanales 🍫✨</p>
+    <form id="form-membresia" onsubmit="enviarMembresia(event)">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="email" id="correo" placeholder="Tu correo" required>
+      <input type="text" id="direccion" placeholder="Tu dirección" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+    <p id="mensaje-membresia" class="mensaje"></p>
+  </section>
+
+  <!-- 🎨 SECCIÓN PERSONALIZACIÓN -->
+  <section id="personalizacion" class="personalizacion">
+    <h2>Personalizá tu Chocolate</h2>
+    <p>Elegí el tipo, forma y mensaje que querés incluir en tu chocolate especial 💝</p>
+
+    <form id="form-personalizar" onsubmit="personalizar(event)">
+      <label for="tipo">Tipo de chocolate:</label>
+      <select id="tipo" required>
+        <option value="negro">Chocolate negro</option>
+        <option value="blanco">Chocolate blanco</option>
+        <option value="leche">Chocolate con leche</option>
+      </select>
+
+      <label for="forma">Forma:</label>
+      <select id="forma" required>
+        <option value="corazón">Corazón</option>
+        <option value="estrella">Estrella</option>
+        <option value="barra">Barra</option>
+      </select>
+
+      <label for="mensaje">Mensaje personalizado:</label>
+      <input type="text" id="mensaje" placeholder="Escribí tu mensaje..." maxlength="50" required>
+
+      <button type="submit">Crear mi chocolate</button>
+    </form>
+
+    <div id="resultado-personalizacion" class="resultado"></div>
+  </section>
+
+  <!-- 📞 CONTACTO E INSTAGRAM -->
+  <footer id="contacto" class="contacto">
+    <h2>📞 Contactanos al 0991913914</h2>
+    <p>¿Tenés dudas o querés hacer un pedido especial? Escribinos y te responderemos lo antes posible 🍫💬</p>
+
+    <form id="form-contacto" onsubmit="enviarContacto(event)">
+      <input type="text" id="nombre-contacto" placeholder="Tu nombre" required>
+      <input type="email" id="correo-contacto" placeholder="Tu correo" required>
+      <textarea id="mensaje-contacto" placeholder="Tu mensaje..." required></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+
+    <p id="mensaje-enviado" class="mensaje"></p>
+
+    <div class="redes">
+      <p>📸 Seguinos en Instagram:</p>
+      <a href="https://www.instagram.com/flor_de_cacaopy?igsh=MTBuaTFkOXF4bXpidg%3D%3D&utm_source=qr" target="_blank" class="instagram-link">
+        @flordecacao_py
+      </a>
+    </div>
+
+    <p class="copy">© 2025 Flor de Cacao. Todos los derechos reservados 🍫</p>
+  </footer>
+
+  <!-- POPUPS y SCRIPTS -->
+  <div id="popup-leche" class="popup"><div class="popup-contenido"><h3>Chocolate con Leche</h3><p>Suave y cremoso, con el equilibrio perfecto entre cacao y dulzura.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-blanco" class="popup"><div class="popup-contenido"><h3>Chocolate Blanco</h3><p>El sabor más dulce y delicado, hecho con manteca de cacao pura.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-dubai" class="popup"><div class="popup-contenido"><h3>Chocolate de Dubai</h3><p>Un lujo en cada bocado con un toque exótico.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-negro" class="popup"><div class="popup-contenido"><h3>Chocolate Negro</h3><p>Intenso, puro y con alto contenido de cacao.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-rellenos" class="popup"><div class="popup-contenido"><h3>Chocolates Rellenos</h3><p>Bombones con rellenos de dulce de leche, frutas o nueces.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-paletas" class="popup"><div class="popup-contenido"><h3>Paletas de Chocolates</h3><p>Ideales para regalar o disfrutar de manera divertida.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-personalizada" class="popup"><div class="popup-contenido"><h3>Caja Personalizada</h3><p>Crea tu caja con formas, mensajes y sabores únicos.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+  <div id="popup-membresia" class="popup"><div class="popup-contenido"><h3>Membresía Mensual</h3><p>Recibí cada mes una selección exclusiva de chocolates.</p><button onclick="cerrarPopup()">Cerrar</button></div></div>
+
+  <script>
+    // 🛒 CARRITO
+    let carrito = [];
+    let total = 0;
+    function agregarCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      total += precio;
+      mostrarCarrito();
+    }
+    function mostrarCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      lista.innerHTML = "";
+      carrito.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.nombre} - Gs. ${item.precio} <button onclick="eliminarProducto(${index})">❌</button>`;
+        lista.appendChild(li);
+      });
+      document.getElementById("total").textContent = `Total: Gs. ${total}`;
+    }
+    function eliminarProducto(index) {
+      total -= carrito[index].precio;
+      carrito.splice(index, 1);
+      mostrarCarrito();
+    }
+    function vaciarCarrito() { carrito = []; total = 0; mostrarCarrito(); }
+    function confirmarPedido() {
+      if (carrito.length === 0) return alert("🛒 Tu carrito está vacío.");
+      alert("✅ ¡Pedido confirmado! Gracias por tu compra 🍫💖");
+      vaciarCarrito();
+    }
+
+    // 📬 MEMBRESÍA
+    function enviarMembresia(e) {
+      e.preventDefault();
+      document.getElementById("mensaje-membresia").textContent =
+        "🎉 ¡Gracias por suscribirte! Tu caja mensual está en camino 🍫✨";
+      e.target.reset();
+    }
+
+    // 🍫 PERSONALIZACIÓN
+    function personalizar(e) {
+      e.preventDefault();
+      const tipo = document.getElementById("tipo").value;
+      const forma = document.getElementById("forma").value;
+      const mensaje = document.getElementById("mensaje").value;
+      document.getElementById("resultado-personalizacion").innerHTML =
+        `<p>🍫 Creaste un <b>chocolate ${tipo}</b> con forma de <b>${forma}</b> y el mensaje: “${mensaje}” 💝</p>`;
+      e.target.reset();
+    }
+
+    // 📞 CONTACTO
+    function enviarContacto(e) {
+      e.preventDefault();
+      document.getElementById("mensaje-enviado").textContent =
+        "💌 ¡Mensaje enviado! Gracias por contactarnos, te responderemos pronto 🍫";
+      e.target.reset();
+    }
+
+    // 🔍 POPUPS
+    function abrirPopup(id) { document.getElementById(id).style.display = "flex"; }
+    function cerrarPopup() { document.querySelectorAll(".popup").forEach(p => p.style.display = "none"); }
+  </script>
+</body>
+</html>
+
+
+
+
+
